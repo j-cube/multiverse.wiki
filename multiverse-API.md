@@ -28,6 +28,7 @@ void loadMyArchive(const std::string& archivePathname)
     // use the archive data
     ...
 }
+```
 
 # saving a multiverse archive
 
