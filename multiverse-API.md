@@ -6,6 +6,8 @@ Just load it as every other Alembic archive.
 The archive type returned will be `Alembic::AbcCoreFactory::IFactory::kGit`.
 
 ```
+#include <Alembic/Abc/All.h>
+#include <Alembic/AbcCoreFactory/All.h>
 #include <Alembic/AbcCoreGit/All.h>
 ...
 void loadMyArchive(const std::string& archivePathname)
@@ -26,3 +28,51 @@ void loadMyArchive(const std::string& archivePathname)
     // use the archive data
     ...
 }
+
+# saving a multiverse archive
+
+```
+#include <Alembic/Abc/All.h>
+#include <Alembic/AbcCoreFactory/All.h>
+#include <Alembic/AbcCoreGit/All.h>
+...
+void saveMyArchive(const std::string& archivePathname, const std::string& commitMessage)
+{
+    Alembic::Abc::OArchive outArchive;
+    Alembic::AbcCoreGit::WriteOptions wOptions;
+
+    if (! commitMessage.empty())
+        wOptions.setCommitMessage(commitMessage);
+
+    outArchive = Alembic::Abc::OArchive(
+        Alembic::AbcCoreGit::WriteArchive(wOptions),
+        archivePathname
+    );
+
+    ...
+}
+```
+
+or, using `CreateArchiveWithInfo()`:
+
+```
+#include <Alembic/Abc/All.h>
+#include <Alembic/AbcCoreFactory/All.h>
+#include <Alembic/AbcCoreGit/All.h>
+...
+void saveMyArchive(const std::string& archivePathname, const std::string& commitMessage)
+{
+    Alembic::AbcCoreGit::WriteOptions wOptions;
+
+    if (! commitMessage.empty())
+        wOptions.setCommitMessage(commitMessage);
+
+    Alembic::Abc::OArchive outArchive = Alembic::Abc::CreateArchiveWithInfo(
+        Alembic::AbcCoreGit::WriteArchive(wOptions),
+        archivePathname,
+        "Application Name",
+        "extra user description");
+
+    ...
+}
+```
