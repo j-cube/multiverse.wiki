@@ -1,11 +1,11 @@
-multiverse API is totally backwards compatible with Alembic, only adding some simple extensions.
+multiverse API is totally backwards compatible with Alembic, only adding some simple extensions for history management, such as specifying commit messages and selecting revisions.
 
 # loading a multiverse archive
 
 Just load it as every other Alembic archive.
 The archive type returned will be `Alembic::AbcCoreFactory::IFactory::kGit`.
 
-```
+```c++
 #include <Alembic/Abc/All.h>
 #include <Alembic/AbcCoreFactory/All.h>
 #include <Alembic/AbcCoreGit/All.h>
@@ -32,7 +32,7 @@ void loadMyArchive(const std::string& archivePathname)
 
 # saving a multiverse archive
 
-```
+```c++
 #include <Alembic/Abc/All.h>
 #include <Alembic/AbcCoreFactory/All.h>
 #include <Alembic/AbcCoreGit/All.h>
