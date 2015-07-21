@@ -56,7 +56,7 @@ void saveMyArchive(const std::string& archivePathname, const std::string& commit
 
 or, using `CreateArchiveWithInfo()`:
 
-```
+```c++
 #include <Alembic/Abc/All.h>
 #include <Alembic/AbcCoreFactory/All.h>
 #include <Alembic/AbcCoreGit/All.h>
