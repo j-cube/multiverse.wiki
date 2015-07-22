@@ -21,3 +21,4 @@ To our knowledge, it is the first time that such a set of features is available 
 ### Documentation
 
 - [API Extensions](multiverse-API)
+- [Virtual Development Environment](https://github.com/j-cube/multiverse-build-machine) (powered by Vagrant)
