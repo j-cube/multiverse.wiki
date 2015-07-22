@@ -16,7 +16,7 @@ multiverse scene data representation allows for punctual access to individual sc
 
 To our knowledge, it is the first time that such a set of features is available to the production community.
 
-![multiverse architecture diagram](http://multi-verse.io/images/multiverse-arch.jpg)
+![multiverse architecture diagram](http://multi-verse.io/images/multiverse-arch.png)
 
 ### Documentation
 
