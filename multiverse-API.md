@@ -1,18 +1,32 @@
-multiverse API is totally backwards compatible with Alembic. Ogawa and HDF5 are still included and enabled as before, with the addition of the shiny new optional Git-based backend. For the Git backend only we provide some simple extensions for history management, such as specifying commit messages and selecting revisions.
+multiverse API is **totally backwards compatible** with Alembic. Ogawa and HDF5 are still included and enabled as before, with the addition of the shiny new optional _Git_-based backend. For the Git backend only we provide some simple extensions for history management, such as specifying commit messages and selecting revisions.
+
+### integrating multiverse
+
+If you do already support Alembic in your renderer/modeler/application the changes you need to do are minimal: just include and link multiverse instead of Alembic, everything will continue to work as before for Ogawa and HDF5.
+
+To save/load a multiverse archive using the Git backend, just follow the directions given below. In this case it's probable you'll want to make some slight modifications to your UI to allow the (optional) selection of a specific commit when loading, and to provide a commit message when saving.
+
+In case you wanted to include multiverse source code directly in your source tree, consider that the Git-backend code is confined in a single directory:
+
+```
+lib/Alembic/AbcCoreGit
+```
+
+while the only other changes to Alembic are to:
+
+```
+lib/Alembic/AbcCoreFactory/IFactory.{h,cpp}`
+```
+
+If you need assistance for the integration, we'll be more than glad to help you. Drop us a line at support@j-cube.jp
 
 
-# integrating multiverse
-
-If you do already support Alembic in your renderer/modeler/application the changes you need to do are minimal. Just include and link multiverse instead of Alembic. Everything will continue to work as before for Ogawa and HDF5. To save/load a multiverse archive using the Git backend, just follow the directions given below. In this case it's probable you'll want to make some slight modifications to your UI to allow the (optional) selection of a specific commit when loading, and to provide a commit message when saving.
-
-In case you wanted to include multiverse source code directly in your source tree, consider that the Git-backend code is confined in a single directory, `lib/Alembic/AbcCoreGit`, while the only other changes to Alembic are to `lib/Alembic/AbcCoreFactory/IFactory.{h,cpp}`.
-
-And if you need assistance for the integration, we'll be more than glad to help you. Drop us a line at support@j-cube.jp
-
-# loading a multiverse archive
+#### loading a multiverse archive
 
 Just load it as every other Alembic archive.
-The archive type returned will be `Alembic::AbcCoreFactory::IFactory::kGit`.
+The archive type returned will be:
+
+```Alembic::AbcCoreFactory::IFactory::kGit```
 
 ```c++
 #include <Alembic/Abc/All.h>
