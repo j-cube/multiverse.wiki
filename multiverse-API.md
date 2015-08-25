@@ -26,7 +26,9 @@ If you need assistance for the integration, we'll be more than glad to help you.
 Just load it as every other Alembic archive.
 The archive type returned will be:
 
-```Alembic::AbcCoreFactory::IFactory::kGit```
+```
+Alembic::AbcCoreFactory::IFactory::kGit
+```
 
 ```c++
 #include <Alembic/Abc/All.h>
