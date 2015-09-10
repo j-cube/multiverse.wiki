@@ -2,7 +2,9 @@ Welcome to the multiverse wiki!
 
 ### Introduction
 
-multiverse is a next generation data back-end to the widely used Alembic file format.
+[**multiverse**](http://multi-verse.io) is a next generation data back-end to the widely used _Alembic_ file format.
+
+> A poster about the multiverse technology has been accepted and will be published at SIGGRAPH Asia 2015, Kobe. 
 
 multiverse back-end relies on `Git`, a powerful distributed source control system. We inherit all the features introduced by Git, including:
 
