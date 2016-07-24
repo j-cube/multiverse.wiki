@@ -1,4 +1,4 @@
-**`Multiverse`** API is **100% backwards compatible** with Alembic. `Ogawa` and `HDF5` are still included and enabled as before, with the addition of the shiny new optional **_`Git`_**-based backend. For the `Git` backend only we provide some simple extensions for history management, such as specifying commit messages and selecting revisions.
+**Multiverse** API is **100% backwards compatible** with Alembic. `Ogawa` and `HDF5` are still included and enabled as before, with the addition of the shiny new optional `Git`-based backend. For the `Git` backend only we provide some simple extensions for history management, such as specifying commit messages and selecting revisions.
 
 ### Integrating Multiverse
 
@@ -55,7 +55,7 @@ void loadMyArchive(const std::string& archivePathname)
 }
 ```
 
-# saving a multiverse archive
+#### Saving a multiverse archive
 
 ```c++
 #include <Alembic/Abc/All.h>
