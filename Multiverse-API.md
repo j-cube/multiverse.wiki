@@ -1,6 +1,6 @@
-multiverse API is **totally backwards compatible** with Alembic. Ogawa and HDF5 are still included and enabled as before, with the addition of the shiny new optional _Git_-based backend. For the Git backend only we provide some simple extensions for history management, such as specifying commit messages and selecting revisions.
+**`Multiverse`** API is **100% backwards compatible** with Alembic. `Ogawa` and `HDF5` are still included and enabled as before, with the addition of the shiny new optional **_`Git`_**-based backend. For the `Git` backend only we provide some simple extensions for history management, such as specifying commit messages and selecting revisions.
 
-### integrating multiverse
+### Integrating Multiverse
 
 If you do already support Alembic in your renderer/modeler/application the changes you need to do are minimal: just include and link multiverse instead of Alembic, everything will continue to work as before for Ogawa and HDF5.
 
@@ -18,10 +18,10 @@ while the only other changes to Alembic are to:
 lib/Alembic/AbcCoreFactory/IFactory.{h,cpp}`
 ```
 
-If you need assistance for the integration, we'll be more than glad to help you. Drop us a line at support@j-cube.jp
+If you need assistance for the integration, we'll be more than glad to help you. Drop us a line at [support@j-cube.jp](mailto:support@j-cube.jp)
 
 
-#### loading a multiverse archive
+#### loading a Multiverse archive
 
 Just load it as every other Alembic archive.
 The archive type returned will be:
